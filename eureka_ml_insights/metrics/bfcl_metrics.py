@@ -28,7 +28,7 @@ class BFCLMultiturnMatch(ClassicMetric):
         test_category = "" 
         model_name = ""
         multi_turn_ground_truth_list = eval(target_text)
-
+        print("answer text is ::",multi_turn_ground_truth_list)
         accuracy_checker_result = multi_turn_checker(
             answer_text,
             multi_turn_ground_truth_list,

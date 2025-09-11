@@ -146,7 +146,7 @@ class BFCL_MULTITURN_PIPELINE(ExperimentConfig):
                 },
             ),
             prompt_template_path=os.path.join(
-                os.path.dirname(__file__), "../prompt_templates/bfcl_templates/Template_multi_turn.jinja"
+                os.path.dirname(__file__), "../prompt_templates/bfcl_templates/Template_multi_turn_official.jinja"
             ),
             output_dir=os.path.join(self.log_dir, "data_processing_output"),
         )
@@ -156,9 +156,9 @@ class BFCL_MULTITURN_PIPELINE(ExperimentConfig):
         max_user_turn = kwargs.get("max_user_turn", DEFAULT_MAX_TURN)
         max_user_turn = int(max_user_turn)
         # Uncomment if you want to sample a subset of the data for debugging
-        self.data_processing_comp.data_reader_config.init_args["transform"].transforms.append(
-            SamplerTransform(sample_count=10, random_seed=42)
-        )
+        #self.data_processing_comp.data_reader_config.init_args["transform"].transforms.append(
+        #    SamplerTransform(sample_count=10, random_seed=42)
+        #)
 
         # execuate one user turn
         def next_user_turn(user_turn):
